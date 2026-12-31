@@ -45,6 +45,22 @@ button:focus-visible,a:focus-visible{outline:4px solid #ffe36b;outline-offset:3p
 .reader-pages{flex:1;min-height:0;width:100%;max-width:900px;overflow-y:auto;overscroll-behavior:contain}
 .viewer .reader-pages img{display:block;width:100%;height:auto;max-height:none;border:0;margin-bottom:14px}
 
+/* Journal page turns. script.js builds these layers and removes them when the page lands. */
+main:focus{outline:none}
+.desktop{position:relative}
+.turning{position:absolute;z-index:10;perspective:2600px;pointer-events:none}
+.leaf{position:absolute;top:0;transform-style:preserve-3d;will-change:transform}
+.face{isolation:isolate;position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.flat{position:absolute;top:0}
+.shade,.cast{position:absolute;top:0;pointer-events:none}
+.shade{inset:0;z-index:9}
+.ghost{position:absolute!important;inset:0;z-index:30;pointer-events:none}
+.ghost.clear{background:none;z-index:31}
+.phone-turn,.phone-ghost{position:fixed;inset:0;overflow:hidden;pointer-events:none}
+.phone-ghost{z-index:50}
+.phone-turn{z-index:51;perspective:1500px}
+@media (min-width:1100px){.phone-turn,.phone-ghost{display:none}}
+
 /* Stickers twitch */
 @keyframes twitch{0%,100%{rotate:0deg;scale:1}15%{rotate:-7deg;scale:1.06}35%{rotate:6deg;scale:1.06}55%{rotate:-4deg;scale:1.04}75%{rotate:2deg;scale:1.02}}
 .stk:hover,.stk:active,.stk:focus-visible,.stk:has(+ a:hover),.stk:has(+ a:focus-visible),a:hover>.stk,a:focus-visible>.stk{animation:twitch .55s ease-in-out}
