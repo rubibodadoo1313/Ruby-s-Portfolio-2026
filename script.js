@@ -55,6 +55,7 @@ function setup() {
       item.controls = true;
       item.playsInline = true;
       item.setAttribute('aria-label', button.dataset.title);
+      item.addEventListener('loadedmetadata', () => item.classList.toggle('tall', item.videoHeight > item.videoWidth));
     } else {
       item.alt = button.dataset.title;
     }

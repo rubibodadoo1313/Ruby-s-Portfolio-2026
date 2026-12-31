@@ -37,6 +37,7 @@ button:focus-visible,a:focus-visible{outline:4px solid #ffe36b;outline-offset:3p
 .viewer[open]{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px}
 .viewer img,.viewer video{max-width:100%;max-height:calc(100% - 70px);box-sizing:border-box;border:10px solid #fffaf0;background:#fffaf0}
 .viewer video{width:1100px;background:#000}
+.viewer video.tall{width:auto;height:calc(100% - 70px)}
 .viewer button{flex:none;min-height:48px;padding:0 28px;border:0;border-radius:26px;background:#ffe36b;color:#2b0f1e;font:700 18px 'Courier Prime',Courier,monospace;cursor:pointer}
 
 /* Pop-up for the documentation */
