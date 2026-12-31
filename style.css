@@ -1,0 +1,51 @@
+/* Ruby's Diary. Each page holds a desktop and a phone version; only one shows at a time. */
+body{margin:0;background:#ffc4dc}
+[hidden]{display:none!important}
+a{color:#a8004c}
+a:hover{color:#d6005f}
+button:focus-visible,a:focus-visible{outline:4px solid #ffe36b;outline-offset:3px}
+
+/* Which version shows */
+.desktop{display:none}
+@media (min-width:1100px){
+  .phone{display:none}
+  .desktop{display:flex;align-items:center;justify-content:center;min-height:100vh;overflow:hidden}
+}
+
+/* Desktop: a 1440 x 900 picture of the desk. script.js sets --fit to suit the window. */
+.stage{position:relative;flex:none;width:1440px;height:900px;zoom:var(--fit,1)}
+.desktop{background:#4c7a2a url("images/bg2.jpg") center/cover}
+.desktop.picnic{background-image:url("images/bg1.jpg")}
+
+/* Phone: gingham blanket */
+.phone{min-height:100vh;box-sizing:border-box;background-color:#fff6fa;background-image:linear-gradient(90deg,rgba(236,18,110,.48) 50%,rgba(236,18,110,0) 50%),linear-gradient(rgba(236,18,110,.48) 50%,rgba(236,18,110,0) 50%);background-size:56px 56px}
+.phone.picnic{background:#4c7a2a url("images/bg1.jpg") 22% 0/auto 100%}
+
+.cover{background:#ec126e url("images/cover.jpg") center/cover}
+.paper{background:#fffaf0 url("images/paper.jpg") center/cover}
+.phone .paper{background-size:600px}
+
+/* Buttons that change */
+.pick{background:#fff}
+.pick[aria-pressed=true]{background:#ffe36b}
+.todo>span:first-child{background:#fff}
+.todo[aria-pressed=true]>span:first-child{background:#ec126e}
+.todo[aria-pressed=true]>span:last-child{text-decoration:line-through}
+
+/* Pop-up for full pictures and videos */
+.viewer{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;border:0;padding:16px;box-sizing:border-box;background:rgba(60,2,34,.95)}
+.viewer[open]{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px}
+.viewer img,.viewer video{max-width:100%;max-height:calc(100% - 70px);box-sizing:border-box;border:10px solid #fffaf0;background:#fffaf0}
+.viewer video{width:1100px;background:#000}
+.viewer button{flex:none;min-height:48px;padding:0 28px;border:0;border-radius:26px;background:#ffe36b;color:#2b0f1e;font:700 18px 'Courier Prime',Courier,monospace;cursor:pointer}
+
+/* Pop-up for the documentation */
+.viewer.reader{gap:12px;justify-content:flex-start}
+.reader-bar{flex:none;width:100%;max-width:900px;display:flex;align-items:center;justify-content:space-between;gap:12px;color:#fff;font:400 clamp(17px,4.9vw,24px)/1.1 Caprasimo,Georgia,serif}
+.reader-pages{flex:1;min-height:0;width:100%;max-width:900px;overflow-y:auto;overscroll-behavior:contain}
+.viewer .reader-pages img{display:block;width:100%;height:auto;max-height:none;border:0;margin-bottom:14px}
+
+/* Stickers twitch */
+@keyframes twitch{0%,100%{rotate:0deg;scale:1}15%{rotate:-7deg;scale:1.06}35%{rotate:6deg;scale:1.06}55%{rotate:-4deg;scale:1.04}75%{rotate:2deg;scale:1.02}}
+.stk:hover,.stk:active,.stk:focus-visible,.stk:has(+ a:hover),.stk:has(+ a:focus-visible),a:hover>.stk,a:focus-visible>.stk{animation:twitch .55s ease-in-out}
+@media (prefers-reduced-motion:reduce){.stk{animation:none!important}}
