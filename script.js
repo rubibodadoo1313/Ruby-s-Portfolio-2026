@@ -127,7 +127,7 @@ document.addEventListener('DOMContentLoaded', () => {
 // Journal page turns: links between diary pages turn a page instead of reloading.
 // If anything goes wrong, the link simply opens the normal way.
 // ---------------------------------------------------------------------------
-const ORDER = ['index', 'introduce', 'design', 'design-2', 'art', 'projects', 'community', 'awards', 'brain', 'off-duty', 'write'];
+const ORDER = ['index', 'introduce', 'awards', 'design', 'design-2', 'art', 'projects', 'community', 'affiliations', 'affiliations-2', 'affiliations-3', 'brain', 'off-duty', 'write'];
 const TURN = { duration: 800, easing: 'cubic-bezier(.45,.05,.3,1)', fill: 'both' };
 const OPEN = { duration: 1100, easing: 'cubic-bezier(.45,.05,.2,1)', fill: 'both' };
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
