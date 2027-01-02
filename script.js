@@ -94,7 +94,7 @@ function setup() {
     pages.focus();
   }));
 
-  // Introduce me: switch and copy the intro
+  // Introduction: switch and copy the intro
   all('[data-intro-tab]').forEach((button) => button.addEventListener('click', () => {
     all('[data-intro-tab]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.introTab === button.dataset.introTab)));
     all('[data-intro]').forEach((p) => { p.hidden = p.dataset.intro !== button.dataset.introTab; });
@@ -106,10 +106,11 @@ function setup() {
       .then(() => say('Copied. See you there!'), () => say('Select the text above to copy it.'));
   }));
 
-  // Write to me: copy the email
+  // Write to me and Introduction: copy the email
   all('[data-copy-email]').forEach((button) => button.addEventListener('click', () => {
-    copy('facuribrubyjane@gmail.com')
-      .then(() => { button.textContent = 'Copied!'; }, () => { button.textContent = 'Select + copy'; });
+    const words = button.dataset.words ??= button.textContent;
+    const say = (text) => { button.textContent = text; setTimeout(() => { button.textContent = words; }, 2000); };
+    copy('facuribrubyjane@gmail.com').then(() => say('Copied!'), () => say('Select + copy'));
   }));
 
   // My brain: tick the to-do list
